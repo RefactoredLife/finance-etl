@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finance-etl"
+version = "0.1.0"
+description = "Personal finance ETL utilities for importing brokerage and credit-card statements."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "google-generativeai",
+    "opentelemetry-api",
+    "opentelemetry-exporter-otlp",
+    "opentelemetry-instrumentation-fastapi",
+    "opentelemetry-instrumentation-requests",
+    "opentelemetry-sdk",
+    "prometheus-client",
+    "gspread",
+    "oauth2client",
+    "jpype1",
+    "pandas",
+    "pypdf",
+    "sqlalchemy",
+    "pymongo",
+    "pymysql",
+    "pydantic-settings",
+    "python-dotenv",
+    "redis",
+    "requests",
+    "tabula-py",
+    "uvicorn",
+    "python-multipart",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["project.toml"]

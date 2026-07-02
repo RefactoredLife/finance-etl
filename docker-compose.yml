@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  finance-etl:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: finance-etl
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_CACHE_BASE_URL: ${SECRET_CACHE_BASE_URL}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      USE_RQ: ${USE_RQ:-0}
+      HOME: /home/app
+      PYTHON_KEYRING_BACKEND: keyrings.alt.file.PlaintextKeyring
+    volumes:
+      - ${HOST_WEBDAV_PATH:-./data/webdav}:/mnt/finance
+      - ${HOME}/.config/python_keyring:/home/app/.config/python_keyring:ro
+      - ${HOME}/.local/share/python_keyring:/home/app/.local/share/python_keyring:ro
+    depends_on:
+      - redis
+    logging:
+      driver: loki
+      options:
+        loki-url: "http://127.0.0.1:3100/loki/api/v1/push"
+        loki-retries: "3"
+        loki-batch-size: "400"
+        loki-external-labels: "service=finance-etl,environment=app"
+    restart: unless-stopped
+    networks:
+      - appnet
+
+  redis:
+    image: redis:7-alpine
+    container_name: finance-etl-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    networks:
+      - appnet
+
+networks:
+  appnet:
+    external: true

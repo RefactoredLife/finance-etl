@@ -1,0 +1,74 @@
+[paths]
+pdf = "statements"
+
+[files.pdf]
+taxable = "Fidelity Consolidated.pdf"
+retirement = "BrokerageLink.pdf"
+spouse = "Spousal IRA.pdf"
+
+[files.csv]
+holdings = "processed/holdings.csv"
+cash = "processed/cash.csv"
+credit = "processed/credit.csv"
+sbs_dioi = "processed/sbs_dioi.csv"
+balances = "processed/balances.csv"
+cashflow = "processed/cashflow.csv"
+
+[dates]
+pdf_format_change = "07/01/2017"
+statement_start = "2016-12-31"
+
+[headers]
+balances = ["Date","Account","Balance"]
+cashflow = ["Date","Description","Amount","Account"]
+holdings = ["Description","Beginning_Market_Value","Quantity","Price_Per_Unit","Ending_Market_Value","Total_Cost_Basis","Unrealized_Gain/Loss","EAI_($)_/_EY_(%)","Account"]
+cash = ["Description","Beginning_Market_Value","Quantity","Price_Per_Unit","Ending_Market_Value","Total_Cost_Basis","Unrealized_Gain/Loss","EAI_($)_/_EY_(%)","Account"]
+sbs_dioi = ["Date","Security_Name","CUSIP","Description","Quantity","Price","Amount","Account","Total_Cost_Basis","Ticker"]
+credit = ["Date","Description","Amount","Account"]
+
+[credit_cards]
+chase_card = "ChaseVisa"
+chase_purchase_header = "PURCHASE"
+chase_purchase_footer = "INTEREST CHARGES"
+chase_payment_header = "PAYMENTS AND OTHER CREDITS"
+chase_payment_footer = "PURCHASE"
+citi_card = "Citi"
+citi_purchase_header = "Standard Purchases"
+citi_purchase_footer = "Interest Charged"
+citi_payment_header = "Payments, Credits and Adjustments"
+citi_payment_footer = "Standard Purchases"
+citi_pdf = "Citi Card Annual Summary.pdf"
+fidelity_visa = "FidelityVisa"
+fidelity_visa_purchase_header = "Purchases and Other Debits"
+fidelity_visa_purchase_footer = "Interest Charge Calculation"
+fidelity_visa_payment_header = "Payments and Other Credits"
+fidelity_visa_payment_footer = "Purchases and Other Debits"
+
+[credit_cards.table_info.FidelityVisa]
+purchase_header = "Purchases and Other Debits"
+purchase_footer = "Interest Charge Calculation"
+purchase_indices = [101, 136, 172, 476]
+payment_header = "Payments and Other Credits"
+payment_footer = "Purchases and Other Debits"
+payment_indices = [101, 136, 172, 476]
+
+[credit_cards.table_info.ChaseVisa]
+purchase_header = "PURCHASE"
+purchase_footer = "INTEREST CHARGES"
+payment_header = "PAYMENTS AND OTHER CREDITS"
+payment_footer = "PURCHASE"
+
+[credit_cards.table_info.Citi]
+purchase_header = "Standard Purchases"
+purchase_footer = "Interest Charged"
+payment_header = "Payments, Credits and Adjustments"
+payment_footer = "Standard Purchases"
+
+[geo]
+us_state_abbreviations = [
+    "AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA",
+    "HI","ID","IL","IN","IA","KS","KY","LA","ME","MD",
+    "MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ",
+    "NM","NY","NC","ND","OH","OK","OR","PA","RI","SC",
+    "SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"
+]
